@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goolawah Rural Haven | 32 Waterview Lane Crescent Head</title>
+<style>
+  :root { --green:#2d5a3d; --green-dark:#1e3d29; --sand:#f7f4ef; --text:#1a1a1a; --muted:#5c5c5c; --border:#e0dcd5; --accent:#c45c26; }
+  * { box-sizing:border-box; }
+  body { font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; margin:0; background:var(--sand); color:var(--text); line-height:1.6; }
+  header { background:var(--green); color:white; padding:1.2rem 1.5rem; position:sticky; top:0; z-index:100; }
+  header h1 { margin:0; font-size:1.4rem; font-weight:600; }
+  header p { margin:0.2rem 0 0; font-size:0.9rem; opacity:0.9; }
+  nav { margin-top:0.8rem; }
+  nav a { color:white; text-decoration:none; margin-right:1.2rem; font-size:0.95rem; cursor:pointer; }
+  .container { max-width:900px; margin:0 auto; padding:1.5rem; }
+  .page { display:none; }
+  .page.active { display:block; }
+  section { background:white; border-radius:10px; padding:1.8rem; margin-bottom:1.5rem; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+  h2 { color:var(--green-dark); margin-top:0; border-bottom:2px solid var(--green); padding-bottom:0.4rem; }
+  h3 { color:var(--green); margin-top:1.4rem; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1rem; margin:1.2rem 0; }
+  .stat { background:var(--sand); padding:0.8rem; border-radius:8px; text-align:center; }
+  .stat strong { display:block; font-size:1.3rem; color:var(--green); }
+  .note { background:#fff8e7; border-left:4px solid var(--accent); padding:0.9rem 1.1rem; margin:1rem 0; border-radius:0 6px 6px 0; }
+  .note strong { color:var(--accent); }
+  .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; margin:1.2rem 0; }
+  .photo-grid img { width:100%; border-radius:8px; }
+  .caption { font-size:0.85rem; text-align:center; margin:0.3rem 0 0; color:var(--muted); }
+  form { margin-top:1rem; }
+  label { display:block; margin:0.9rem 0 0.3rem; font-weight:500; }
+  input[type="text"],input[type="email"],input[type="tel"],textarea,select { width:100%; padding:0.7rem; border:1px solid var(--border); border-radius:6px; font-size:1rem; }
+  textarea { min-height:80px; resize:vertical; }
+  .radio-group label,.check-group label { font-weight:normal; display:flex; align-items:flex-start; gap:0.5rem; margin:0.4rem 0; }
+  button { background:var(--green); color:white; border:none; padding:0.85rem 1.6rem; border-radius:6px; font-size:1rem; cursor:pointer; margin-top:1rem; }
+  button:hover { background:var(--green-dark); }
+  .step { display:none; }
+  .step.active { display:block; }
+  .progress { font-size:0.85rem; color:var(--muted); margin-bottom:1rem; }
+  .error { color:#b00020; background:#ffebee; padding:0.8rem; border-radius:6px; margin:0.8rem 0; }
+  .success { background:#e8f5e9; padding:1.2rem; border-radius:8px; }
+  footer { text-align:center; padding:2rem 1rem; color:var(--muted); font-size:0.85rem; }
+  a { color:var(--green); }
+  .cta-buttons { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem; }
+  .cta-buttons button { margin-top:0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Goolawah Rural Haven</h1>
+  <p>Goolawah Land-Sharing Cooperative · Crescent Head, NSW</p>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('overview')">Overview</a>
+    <a onclick="showPage('buyer')">Buyer Info</a>
+    <a onclick="showPage('enquire')">Enquire</a>
+  </nav>
+</header>
+<div class="container">
+  <div id="home" class="page active">
+    <section>
+      <h2>Welcome</h2>
+      <p>Dwelling-entitled coastal hinterland acreage within the Goolawah land-sharing cooperative — a rare opportunity for long-term lifestyle, resilience, and connection to nature.</p>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin:1.2rem 0;">
+        <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://www.youtube.com/embed/syE8SYQmB0o" title="Goolawah Rural Haven Flyover" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="photo-grid">
+        <div><img src="boundary.jpg" alt="Aerial view"><p class="caption">Aerial view (*indicative boundary)</p></div>
+        <div><img src="shed.jpg" alt="Shed"><p class="caption">New 7×9 m insulated shed</p></div>
+        <div><img src="dam-jetty.jpg" alt="Dam"><p class="caption">Dam with timber platform</p></div>
+      </div>
+      <div class="cta-buttons">
+        <button onclick="showPage('overview')">Property Overview</button>
+        <button onclick="showPage('buyer')">Buyer Information</button>
+        <button onclick="showPage('enquire')">Make an Enquiry</button>
+      </div>
+      <p style="margin-top:1.5rem;font-size:0.95rem;">Official cooperative website: <a href="https://goolawah.org/" target="_blank" rel="noopener">goolawah.org</a></p>
+    </section>
+  </div>
+  <div id="overview" class="page">
+    <section>
+      <h2>A Rare Opportunity</h2>
+      <p>Dwelling-entitled coastal hinterland acreage within a 1,600-acre land-sharing cooperative. Water security, established infrastructure, abundant wildlife, and close proximity to the coast.</p>
+      <div class="stats">
+        <div class="stat"><strong>1.2 acres</strong> Private-use land</div>
+        <div class="stat"><strong>~10 min</strong> To Crescent Head Beach</div>
+        <div class="stat"><strong>1,600 acres</strong> Shared estate</div>
+        <div class="stat"><strong>~15 m</strong> Elevation</div>
+      </div>
+      <video controls style="width:100%;max-width:640px;border-radius:8px;margin:1rem 0;"><source src="IMG_7476_final.mp4" type="video/mp4"></video>
+      <p class="caption">Swing seat on site</p>
+      <h3>The Land & Systems</h3>
+      <div class="photo-grid">
+        <div><img src="dam-jetty.jpg" alt="Dam"><p class="caption">Dam with timber platform</p></div>
+        <div><img src="solar-wheel.jpg" alt="Solar"><p class="caption">Solar pump & water wheel</p></div>
+        <div><img src="track-tank.jpg" alt="Track"><p class="caption">Track & water tank</p></div>
+      </div>
+      <ul>
+        <li>Large established dam stocked with silver perch and bass</li>
+        <li>Solar-powered water pump and overshot water wheel feature</li>
+        <li>Approximately 10 mature fruit-bearing pecan trees</li>
+        <li>Prime elevated house site overlooking the water</li>
+      </ul>
+      <h3>Infrastructure</h3>
+      <div class="photo-grid">
+        <div><img src="shed.jpg" alt="Shed"><p class="caption">New insulated shed</p></div>
+        <div><img src="house-render.png" alt="House concept"><p class="caption">Illustrative house concept only</p></div>
+      </div>
+      <ul>
+        <li>New 7 m × 9 m insulated shed</li>
+        <li>Fire-fighting Honda pump with galvanised risers</li>
+        <li>Solar water pump</li>
+        <li>23,000 L water tank</li>
+        <li>Dwelling entitled and off-grid ready</li>
+      </ul>
+      <h3>Location & Access</h3>
+      <ul>
+        <li>Approximately 10 minutes to Crescent Head beaches, 20 minutes to Port Macquarie</li>
+        <li>Maria River Road is now sealed</li>
+        <li>Fire trail / 7 km walk or cycle through bushland to Big Hill Beach</li>
+      </ul>
+      <div class="note"><strong>Not suitable for short-term letting</strong><br>The Co-operative is a residential land-sharing community. Members must not use or advertise any dwelling for tourist accommodation or short-term stays (including Airbnb-style use).</div>
+    </section>
+  </div>
+  <div id="buyer" class="page">
+    <section>
+      <h2>Buyer Information</h2>
+      <p>This property forms part of a land-sharing cooperative, not Torrens title. Purchase involves both a property transaction and cooperative share transfer, subject to membership approval.</p>
+      <h3>Key points</h3>
+      <ul>
+        <li>Principal place of residence requirement</li>
+        <li>No cats or dogs (assistance animals have a pathway under draft By-Law 6)</li>
+        <li>Membership approval required</li>
+        <li>Share 32 – 32 Waterview Lane</li>
+      </ul>
+      <p>Official site: <a href="https://goolawah.org/" target="_blank">goolawah.org</a></p>
+    </section>
+  </div>
+  <div id="enquire" class="page">
+    <section>
+      <h2>Expression of Interest</h2>
+      <p>Complete the form below. Enquiries are filtered before contact.</p>
+      <form action="https://formspree.io/f/your-form-id" method="POST">
+        <label>Full name</label>
+        <input type="text" name="name" required>
+        <label>Email</label>
+        <input type="email" name="email" required>
+        <label>Phone</label>
+        <input type="tel" name="phone" required>
+        <label>Intention</label>
+        <select name="intention" required>
+          <option value="">Select...</option>
+          <option>Buy and hold as is</option>
+          <option>Buy and live on site in shed while building</option>
+          <option>Live elsewhere while building</option>
+          <option>Other</option>
+        </select>
+        <label>Do you have cats or dogs?</label>
+        <select name="pets" required>
+          <option value="">Select...</option>
+          <option>No</option>
+          <option>Yes – assistance animal (pathway available)</option>
+          <option>Yes – other (not permitted)</option>
+        </select>
+        <label>Brief overview (single/married, kids, work, interests)</label>
+        <textarea name="about" required></textarea>
+        <button type="submit">Submit Enquiry</button>
+      </form>
+    </section>
+  </div>
+</div>
+<footer>Goolawah Rural Haven · Share 32 · 32 Waterview Lane, Crescent Head NSW</footer>
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
