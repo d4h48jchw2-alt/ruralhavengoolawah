@@ -43,6 +43,16 @@
   a { color:var(--green); }
   .cta-buttons { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem; }
   .cta-buttons button { margin-top:0; }
+  .video-hero { position:relative; isolation:isolate; overflow:hidden; min-height:380px; display:flex; flex-direction:column; justify-content:center; color:#fff; background:#1e3d29; }
+  .video-hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.38)); z-index:-1; pointer-events:none; }
+  .video-hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; pointer-events:none; }
+  .video-hero h2 { color:#fff; border-bottom-color:rgba(255,255,255,.4); }
+  .video-hero p { max-width:650px; font-size:1.15rem; text-shadow:0 1px 3px rgba(0,0,0,.8); }
+  @media (max-width:600px) {
+    .video-hero { min-height:320px; padding:1.4rem 1.2rem; }
+    .video-hero::after { background:rgba(0,0,0,.52); }
+    .video-hero p { font-size:1rem; }
+  }
 </style>
 </head>
 <body>
@@ -58,9 +68,12 @@
 </header>
 <div class="container">
   <div id="home" class="page active">
-    <section>
+    <section class="video-hero">
+      <video class="video-hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="IMG_7476_final.mp4" type="video/mp4"></video>
       <h2>Welcome</h2>
       <p>Dwelling-entitled coastal hinterland acreage within the Goolawah land-sharing cooperative — a rare opportunity for long-term lifestyle, resilience, and connection to nature.</p>
+    </section>
+    <section>
       <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin:1.2rem 0;">
         <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;" src="https://www.youtube.com/embed/syE8SYQmB0o" title="Goolawah Rural Haven Flyover" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
@@ -87,8 +100,6 @@
         <div class="stat"><strong>1,600 acres</strong> Shared estate</div>
         <div class="stat"><strong>~15 m</strong> Elevation</div>
       </div>
-      <video controls style="width:100%;max-width:640px;border-radius:8px;margin:1rem 0;"><source src="IMG_7476_final.mp4" type="video/mp4"></video>
-      <p class="caption">Swing seat on site</p>
       <h3>The Land & Systems</h3>
       <div class="photo-grid">
         <div><img src="dam-jetty.jpg" alt="Dam"><p class="caption">Dam with timber platform</p></div>
@@ -140,7 +151,7 @@
     <section>
       <h2>Expression of Interest</h2>
       <p>Complete the form below. Enquiries are filtered before contact.</p>
-      <form action="https://formspree.io/f/your-form-id" method="POST">
+      <form action="https://easyformsubmit.com/s/fb_9dym81gj" method="POST">
         <label>Full name</label>
         <input type="text" name="name" required>
         <label>Email</label>
@@ -164,6 +175,8 @@
         </select>
         <label>Brief overview (single/married, kids, work, interests)</label>
         <textarea name="about" required></textarea>
+        <input type="hidden" name="subject" value="New enquiry - Goolawah Rural Haven website">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit">Submit Enquiry</button>
       </form>
     </section>
