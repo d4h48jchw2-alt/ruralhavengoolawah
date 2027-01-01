@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head<meta name="google-site-verification" content="90LTWcyLhIHB8JWeiplTeEqb8--0Fg5_ByVgFc3Tvlc" />>
+<head>
+<meta name="google-site-verification" content="90LTWcyLhIHB8JWeiplTeEqb8--0Fg5_ByVgFc3Tvlc" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Goolawah Rural Haven | 32 Waterview Lane Crescent Head</title>
@@ -11,22 +12,64 @@
   header { background:var(--green); color:white; padding:1.2rem 1.5rem; position:sticky; top:0; z-index:100; }
   header h1 { margin:0; font-size:1.4rem; font-weight:600; }
   header p { margin:0.2rem 0 0; font-size:0.9rem; opacity:0.9; }
-  nav { margin-top:0.8rem; }
-  nav a { color:white; text-decoration:none; margin-right:1.2rem; font-size:0.95rem; cursor:pointer; }
+  nav { margin-top:0.8rem; display:flex; flex-wrap:wrap; gap:0.5rem 1.2rem; }
+  nav a { color:white; text-decoration:none; font-size:0.95rem; cursor:pointer; padding-bottom:2px; border-bottom:2px solid transparent; }
+  nav a.active-nav { border-bottom-color:rgba(255,255,255,0.85); font-weight:600; }
   .container { max-width:900px; margin:0 auto; padding:1.5rem; }
   .page { display:none; }
   .page.active { display:block; }
   section { background:white; border-radius:10px; padding:1.8rem; margin-bottom:1.5rem; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
   h2 { color:var(--green-dark); margin-top:0; border-bottom:2px solid var(--green); padding-bottom:0.4rem; }
-  h3 { color:var(--green); margin-top:1.4rem; }
+  h3 { color:var(--green); margin-top:1.5rem; }
   .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1rem; margin:1.2rem 0; }
   .stat { background:var(--sand); padding:0.8rem; border-radius:8px; text-align:center; }
   .stat strong { display:block; font-size:1.3rem; color:var(--green); }
   .note { background:#fff8e7; border-left:4px solid var(--accent); padding:0.9rem 1.1rem; margin:1rem 0; border-radius:0 6px 6px 0; }
   .note strong { color:var(--accent); }
+  .info-box { background:var(--sand); border-left:4px solid var(--green); padding:0.9rem 1.1rem; margin:1rem 0; border-radius:0 6px 6px 0; }
   .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; margin:1.2rem 0; }
-  .photo-grid img { width:100%; border-radius:8px; }
+  .photo-grid img { width:100%; border-radius:8px; display:block; }
+  .gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin:1.2rem 0; }
+  .gallery-card { background:var(--sand); border-radius:8px; overflow:hidden; cursor:pointer; transition:transform 0.15s ease, box-shadow 0.15s ease; }
+  .gallery-card:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+  .gallery-card img { width:100%; height:200px; object-fit:cover; display:block; }
+  .gallery-card .caption { padding:0.65rem 0.8rem; margin:0; }
   .caption { font-size:0.85rem; text-align:center; margin:0.3rem 0 0; color:var(--muted); }
+  .map-wrap { margin:1.2rem 0; background:#fff; border:1px solid var(--border); border-radius:8px; padding:0.8rem; text-align:center; }
+  .map-wrap img { max-width:100%; height:auto; border-radius:6px; cursor:pointer; display:block; margin:0 auto; }
+  .access-diagram { background:var(--sand); border:1px solid var(--border); border-radius:10px; padding:1.2rem; margin:1.2rem 0; }
+  .access-hub { background:var(--green); color:#fff; border-radius:8px; padding:0.75rem 1rem; text-align:center; font-weight:600; max-width:340px; margin:0 auto 1rem; }
+  .access-hub span { display:block; font-size:0.82rem; font-weight:400; opacity:0.9; }
+  .access-routes { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:0.85rem; }
+  .access-card { background:#fff; border:1px solid var(--border); border-top:4px solid var(--green); border-radius:8px; padding:0.9rem 1rem; }
+  .access-card.trail { border-top-color:var(--accent); }
+  .access-time { font-size:1.25rem; font-weight:700; color:var(--green-dark); }
+  .access-card.trail .access-time { color:var(--accent); }
+  .access-dest { font-weight:600; margin:0.15rem 0 0.25rem; }
+  .access-detail { font-size:0.86rem; color:var(--muted); margin:0; }
+  .pathway { list-style:none; padding:0; margin:1rem 0; counter-reset:step; }
+  .pathway li { counter-increment:step; position:relative; padding:0.85rem 1rem 0.85rem 3.1rem; margin-bottom:0.75rem; background:var(--sand); border-radius:8px; }
+  .pathway li::before { content:counter(step); position:absolute; left:0.9rem; top:0.85rem; width:1.65rem; height:1.65rem; border-radius:50%; background:var(--green); color:#fff; font-weight:700; font-size:0.9rem; display:flex; align-items:center; justify-content:center; }
+  .pathway li > strong:first-child { display:block; color:var(--green-dark); margin-bottom:0.15rem; }
+  .levy-table-wrap { overflow-x:auto; margin:1rem 0; }
+  table.levy-table { width:100%; border-collapse:collapse; font-size:0.95rem; }
+  table.levy-table th, table.levy-table td { padding:0.7rem 0.8rem; border-bottom:1px solid var(--border); text-align:left; }
+  table.levy-table th { background:var(--sand); color:var(--green-dark); font-weight:600; }
+  table.levy-table td.num, table.levy-table th.num { text-align:right; white-space:nowrap; }
+  table.levy-table tr.subtotal td { background:#f3f6f4; font-weight:600; }
+  table.levy-table tr.temp-levy td { background:#fff8e7; }
+  table.levy-table tr.total td { background:var(--green); color:#fff; font-weight:700; }
+  .badge-temp { display:inline-block; font-size:0.75rem; font-weight:600; background:var(--accent); color:#fff; padding:0.1rem 0.45rem; border-radius:4px; margin-left:0.35rem; vertical-align:middle; }
+  .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:1000; align-items:center; justify-content:center; padding:1.5rem; }
+  .lightbox.open { display:flex; }
+  .lightbox-inner { max-width:960px; width:100%; text-align:center; position:relative; }
+  .lightbox-inner img { max-width:100%; max-height:80vh; border-radius:8px; background:#fff; }
+  .lightbox-caption { color:#fff; margin-top:0.75rem; font-size:0.95rem; }
+  .lightbox-close, .lightbox-nav { position:fixed; background:rgba(255,255,255,0.16); color:#fff; border:none; border-radius:50%; width:42px; height:42px; font-size:1.4rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; margin:0; padding:0; }
+  .lightbox-close:hover, .lightbox-nav:hover { background:rgba(255,255,255,0.3); }
+  .lightbox-close { top:1rem; right:1rem; }
+  .lightbox-prev { left:1rem; top:50%; transform:translateY(-50%); }
+  .lightbox-next { right:1rem; top:50%; transform:translateY(-50%); }
   form { margin-top:1rem; }
   label { display:block; margin:0.9rem 0 0.3rem; font-weight:500; }
   input[type="text"],input[type="email"],input[type="tel"],textarea,select { width:100%; padding:0.7rem; border:1px solid var(--border); border-radius:6px; font-size:1rem; }
@@ -49,9 +92,12 @@
   .video-hero h2 { color:#fff; border-bottom-color:rgba(255,255,255,.4); }
   .video-hero p { max-width:650px; font-size:1.15rem; text-shadow:0 1px 3px rgba(0,0,0,.8); }
   @media (max-width:600px) {
+    .container { padding:1rem; }
+    section { padding:1.25rem; }
     .video-hero { min-height:320px; padding:1.4rem 1.2rem; }
     .video-hero::after { background:rgba(0,0,0,.52); }
     .video-hero p { font-size:1rem; }
+    table.levy-table th, table.levy-table td { padding:0.55rem 0.5rem; font-size:0.88rem; }
   }
 </style>
 </head>
@@ -60,10 +106,11 @@
   <h1>Goolawah Rural Haven</h1>
   <p>Goolawah Land-Sharing Cooperative · Crescent Head, NSW</p>
   <nav>
-    <a onclick="showPage('home')">Home</a>
-    <a onclick="showPage('overview')">Overview</a>
-    <a onclick="showPage('buyer')">Buyer Info</a>
-    <a onclick="showPage('enquire')">Enquire</a>
+    <a id="nav-home" class="active-nav" onclick="showPage('home')">Home</a>
+    <a id="nav-overview" onclick="showPage('overview')">Overview</a>
+    <a id="nav-gallery" onclick="showPage('gallery')">Gallery</a>
+    <a id="nav-buyer" onclick="showPage('buyer')">Buyer Info</a>
+    <a id="nav-enquire" onclick="showPage('enquire')">Enquire</a>
   </nav>
 </header>
 <div class="container">
@@ -84,22 +131,25 @@
       </div>
       <div class="cta-buttons">
         <button onclick="showPage('overview')">Property Overview</button>
+        <button onclick="showPage('gallery')">Photo Gallery</button>
         <button onclick="showPage('buyer')">Buyer Information</button>
         <button onclick="showPage('enquire')">Make an Enquiry</button>
       </div>
       <p style="margin-top:1.5rem;font-size:0.95rem;">Official cooperative website: <a href="https://goolawah.org/" target="_blank" rel="noopener">goolawah.org</a></p>
     </section>
   </div>
+
   <div id="overview" class="page">
     <section>
       <h2>A Rare Opportunity</h2>
       <p>Dwelling-entitled coastal hinterland acreage within a 1,600-acre land-sharing cooperative. Water security, established infrastructure, abundant wildlife, and close proximity to the coast.</p>
       <div class="stats">
         <div class="stat"><strong>1.2 acres</strong> Private-use land</div>
-        <div class="stat"><strong>~10 min</strong> To Crescent Head Beach</div>
+        <div class="stat"><strong>12 min</strong> To Crescent Head Beach</div>
         <div class="stat"><strong>1,600 acres</strong> Shared estate</div>
         <div class="stat"><strong>~15 m</strong> Elevation</div>
       </div>
+
       <h3>The Land & Systems</h3>
       <div class="photo-grid">
         <div><img src="dam-jetty.jpg" alt="Dam"><p class="caption">Dam with timber platform</p></div>
@@ -107,46 +157,187 @@
         <div><img src="track-tank.jpg" alt="Track"><p class="caption">Track & water tank</p></div>
       </div>
       <ul>
-        <li>Large established dam stocked with silver perch and bass</li>
-        <li>Solar-powered water pump and overshot water wheel feature</li>
+        <li>Large established dam stocked with silver perch and bass, with a bridge across the dam for easy access across the block</li>
+        <li>Solar-powered water pump, gravity-fed water system, and overshot water wheel feature</li>
         <li>Approximately 10 mature fruit-bearing pecan trees</li>
         <li>Prime elevated house site overlooking the water</li>
       </ul>
+
       <h3>Infrastructure</h3>
       <div class="photo-grid">
-        <div><img src="shed.jpg" alt="Shed"><p class="caption">New insulated shed</p></div>
+        <div><img src="shed.jpg" alt="Shed"><p class="caption">New glazed & insulated 7×9 m shed</p></div>
         <div><img src="house-render.png" alt="House concept"><p class="caption">Illustrative house concept only</p></div>
       </div>
       <ul>
-        <li>New 7 m × 9 m insulated shed</li>
+        <li>New 7 m × 9 m glazed and insulated shed — ready for workshop, storage, and solar/battery setup</li>
         <li>Fire-fighting Honda pump with galvanised risers</li>
-        <li>Solar water pump</li>
+        <li>Solar water pump and gravity-fed water system</li>
         <li>23,000 L water tank</li>
         <li>Dwelling entitled and off-grid ready</li>
       </ul>
+
+      <h3>Building Here</h3>
+      <p>Building a house on Share 32 is straightforward: buyers submit a Development Application (DA) to Kempsey Shire Council for their dwelling, with signed Co-op board consent obtained before lodging as required by the Co-op By-Laws.</p>
+      <ul>
+        <li>Dwellings must meet Australian Standards and Council DA conditions, including an approved onsite sewage management system (such as a dry composting toilet and greywater system; pit toilets and septic systems are not permitted).</li>
+        <li>On DA approval, Kempsey Shire Council levies a one-off Section 94 contribution for local infrastructure, calculated by number of bedrooms (see <a href="https://goolawah.org/joining/" target="_blank" rel="noopener">goolawah.org/joining</a>).</li>
+        <li>Owner-building is common across the Co-op, and the existing 7 m × 9 m shed provides dry workshop and storage space while your house is built.</li>
+      </ul>
+
+      <h3>Living Off-Grid</h3>
+      <p>Goolawah Co-operative is completely off-grid, giving residents low-impact independence without utility connection fees.</p>
+      <ul>
+        <li><strong>Solar &amp; battery power:</strong> Owners set up their own stand-alone solar and battery system. Having the new 7 m × 9 m insulated shed already on site is a big bonus — you can mount your solar panels and house the battery system on the shed while building the house.</li>
+        <li><strong>Water &amp; dam setup:</strong> The block already has a 23,000 L water tank, a solar-powered water pump, a gravity-fed water system, and a bridge across the dam. Member homes collect rainwater and use approved onsite wastewater systems.</li>
+        <li><strong>Phone &amp; internet:</strong> Mobile phone reception on the block is good, and most residents out here use Starlink for reliable high-speed internet.</li>
+      </ul>
+
       <h3>Location & Access</h3>
       <ul>
-        <li>Approximately 10 minutes to Crescent Head beaches, 20 minutes to Port Macquarie</li>
+        <li>12 minutes to Crescent Head beaches, 20 minutes to Port Macquarie</li>
         <li>Maria River Road is now sealed</li>
-        <li>Fire trail / 7 km walk or cycle through bushland to Big Hill Beach</li>
+        <li>Direct access to a 7 km walk or cycle trail through national park bushland to Big Hill Beach</li>
       </ul>
+
+      <div class="access-diagram" aria-label="Travel times and access from Share 32">
+        <div class="access-hub">
+          Share 32 · 32 Waterview Lane
+          <span>Goolawah Co-operative · Red Hill Hamlet</span>
+        </div>
+        <div class="access-routes">
+          <div class="access-card">
+            <div class="access-time">12 min drive</div>
+            <div class="access-dest">Crescent Head</div>
+            <p class="access-detail">Beaches, surf breaks, cafés and village shops via sealed Maria River Road.</p>
+          </div>
+          <div class="access-card">
+            <div class="access-time">20 min drive</div>
+            <div class="access-dest">Port Macquarie</div>
+            <p class="access-detail">Regional centre, hospital, airport and major shopping via Maria River Road.</p>
+          </div>
+          <div class="access-card trail">
+            <div class="access-time">7 km trail</div>
+            <div class="access-dest">Big Hill Beach</div>
+            <p class="access-detail">Direct bushland fire trail for walking or cycling through national park to the coast.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Co-op Site Map (Share 32 Highlighted)</h3>
+      <div class="map-wrap">
+        <img src="coop-site-map.png" alt="Goolawah Co-operative site map of Red Hill hamlet with Share 32 highlighted on Waterview Lane" onclick="openSingleLightbox('coop-site-map.png', 'Goolawah Co-operative Site Map (Red Hill hamlet) — Share 32 highlighted on Waterview Lane')">
+        <p class="caption">Red Hill hamlet extract from the official <a href="https://goolawah.org/place/" target="_blank" rel="noopener">Goolawah Co-op Site Map</a> (<a href="https://goolawah.org/wp-content/uploads/2011/08/goolawah-co-op-site-map1.pdf" target="_blank" rel="noopener">full 2-page PDF on goolawah.org</a>). Tap map to enlarge.</p>
+      </div>
+
       <div class="note"><strong>Not suitable for short-term letting</strong><br>The Co-operative is a residential land-sharing community. Members must not use or advertise any dwelling for tourist accommodation or short-term stays (including Airbnb-style use).</div>
     </section>
   </div>
+
+  <div id="gallery" class="page">
+    <section>
+      <h2>Photo Gallery</h2>
+      <p>Tap any photo to view full size. More photos of the block and surroundings will be added shortly.</p>
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <div class="cta-buttons">
+        <button onclick="showPage('overview')">Property Overview</button>
+        <button onclick="showPage('buyer')">Buyer Information</button>
+        <button onclick="showPage('enquire')">Make an Enquiry</button>
+      </div>
+    </section>
+  </div>
+
   <div id="buyer" class="page">
     <section>
       <h2>Buyer Information</h2>
-      <p>This property forms part of a land-sharing cooperative, not Torrens title. Purchase involves both a property transaction and cooperative share transfer, subject to membership approval.</p>
-      <h3>Key points</h3>
+      <p>This property forms part of a land-sharing cooperative, not Torrens title. The Co-operative owns the 1,600-acre estate on behalf of its members; a Site Share confers a licence to occupy a designated residential lot of approximately 1.25 acres (0.5 ha), including its improvements, subject to membership approval.</p>
+
+      <h3>Key Points</h3>
       <ul>
         <li>Principal place of residence requirement</li>
         <li>No cats or dogs (assistance animals have a pathway under draft By-Law 6)</li>
-        <li>Membership approval required</li>
-        <li>Share 32 – 32 Waterview Lane</li>
+        <li>Membership approval required before a share transfer can be ratified</li>
+        <li>Share 32 – 32 Waterview Lane (Red Hill hamlet)</li>
+        <li>Best suited to cash buyers (co-operative share purchase, not freehold Torrens title)</li>
       </ul>
-      <p>Official site: <a href="https://goolawah.org/" target="_blank">goolawah.org</a></p>
+
+      <h3>How Buying Works &amp; Membership Pathway</h3>
+      <p>To buy a share in Goolawah Co-operative, you must be a natural person aged 18 or over (not a company) and complete the community membership process before a share transfer can proceed. Per <a href="https://goolawah.org/joining/" target="_blank" rel="noopener">goolawah.org/joining</a>, the process can take <strong>up to 8 months</strong>:</p>
+      <ol class="pathway">
+        <li>
+          <strong>Read the Co-op documents &amp; contact the Secretary</strong>
+          Review the Co-op website, the <a href="https://goolawah.org/rules/" target="_blank" rel="noopener">Rules, By-Laws and Code of Conduct</a>, and <em>Creating a Life Together</em> by Diana Leafe Christian. Reach out to the Co-op Secretary via <a href="https://goolawah.org/joining/" target="_blank" rel="noopener">goolawah.org/joining</a> to be assigned a Membership Guide.
+        </li>
+        <li>
+          <strong>Visit the Co-op &amp; meet the community</strong>
+          Visits to the property, meeting members, and attending community meetings and social events are required steps so both you and the community can get to know each other.
+        </li>
+        <li>
+          <strong>Formal application &amp; community vote</strong>
+          Lodge your membership application on the board-approved form. Once you have completed the membership process, your application is voted on by members at a general meeting.
+        </li>
+        <li>
+          <strong>Share purchase &amp; Co-op entry fees</strong>
+          Once membership eligibility is approved, the share and site improvements are negotiated directly with the seller. In addition, new members pay directly to the Co-op: <strong>$13,000</strong> share capital ($7,000 Site Share + $6,000 Infrastructure Share, per the June 2026 Rules) and a non-refundable <strong>$10,000</strong> joining fee (confirm current fees directly with the Co-op).
+        </li>
+        <li>
+          <strong>Ratification &amp; share certificate</strong>
+          Once eligibility is approved and all payments are completed, a general meeting formally ratifies the share transfer, updates the Co-op share register, and issues a new share certificate granting the licence to occupy Share 32.
+        </li>
+      </ol>
+      <p style="font-size:0.92rem;color:var(--muted);">Source documents on the official cooperative site: <a href="https://goolawah.org/joining/" target="_blank" rel="noopener">Joining Goolawah</a> · <a href="https://goolawah.org/rules/" target="_blank" rel="noopener">Rules (June 2026), By-Laws (April 2025) &amp; Code of Conduct</a>.</p>
+
+      <h3>Co-op Levies (Per Share)</h3>
+      <p>Active members pay quarterly levies per share, set by Co-op general meeting resolution (not registered for GST). Based on the <strong>Q3 2026/27</strong> levy statement (1 January – 31 March 2027), the per-share amounts are:</p>
+      <div class="levy-table-wrap">
+        <table class="levy-table">
+          <thead>
+            <tr>
+              <th>Levy</th>
+              <th class="num">Per Quarter</th>
+              <th class="num">Annualised</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Membership Levy</td>
+              <td class="num">$312.50</td>
+              <td class="num">$1,250.00</td>
+            </tr>
+            <tr>
+              <td>Sinking Fund Levy 1 (SF Budgets)</td>
+              <td class="num">$25.00</td>
+              <td class="num">$100.00</td>
+            </tr>
+            <tr class="subtotal">
+              <td>Ongoing levies subtotal</td>
+              <td class="num">$337.50</td>
+              <td class="num">$1,350.00</td>
+            </tr>
+            <tr class="temp-levy">
+              <td>Infrastructure Levy — Sinking Fund Levy 2 (NRS2 Budget) <span class="badge-temp">Finishing soon</span></td>
+              <td class="num">$375.00</td>
+              <td class="num">$1,500.00</td>
+            </tr>
+            <tr class="total">
+              <td>Current total per share (Q3 2026/27)</td>
+              <td class="num">$712.50</td>
+              <td class="num">$2,850.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info-box">
+        <strong>Note on the infrastructure levy:</strong> Sinking Fund Levy 2 ($375.00/quarter per share) is an infrastructure levy that is expected to finish soon. Once it concludes, the remaining ongoing levies at current Q3 2026/27 rates are <strong>$337.50/quarter</strong> ($1,350.00/year) per share.
+      </div>
+      <p style="font-size:0.9rem;color:var(--muted);">Levies are set by the Co-op and subject to change. Per <a href="https://goolawah.org/joining/" target="_blank" rel="noopener">goolawah.org/joining</a>, the Co-op also has an annual community work arrangement (20 volunteer hours per year or $300 per share, subject to current Co-op rules). Buyers should confirm current levy schedules with the Co-op during the membership process.</p>
+
+      <div class="cta-buttons">
+        <button onclick="showPage('overview')">Property Overview</button>
+        <button onclick="showPage('enquire')">Make an Enquiry</button>
+      </div>
     </section>
   </div>
+
   <div id="enquire" class="page">
     <section>
       <h2>Expression of Interest</h2>
@@ -182,13 +373,89 @@
     </section>
   </div>
 </div>
+
+<div id="lightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+  <button id="lb-prev" class="lightbox-nav lightbox-prev" onclick="stepLightbox(-1)" aria-label="Previous photo">&#8249;</button>
+  <div class="lightbox-inner">
+    <img id="lb-img" src="" alt="">
+    <div id="lb-caption" class="lightbox-caption"></div>
+  </div>
+  <button id="lb-next" class="lightbox-nav lightbox-next" onclick="stepLightbox(1)" aria-label="Next photo">&#8250;</button>
+</div>
+
 <footer>Goolawah Rural Haven · Share 32 · 32 Waterview Lane, Crescent Head NSW</footer>
 <script>
+// Drop new photos into this array to add them to the Photo Gallery
+const GALLERY_PHOTOS = [
+  { src: "boundary.jpg", caption: "Aerial view (*indicative boundary)" },
+  { src: "shed.jpg", caption: "New 7×9 m glazed & insulated shed" },
+  { src: "dam-jetty.jpg", caption: "Large established dam with timber platform" },
+  { src: "solar-wheel.jpg", caption: "Solar-powered water pump & overshot water wheel" },
+  { src: "track-tank.jpg", caption: "Site access track & 23,000 L water tank" },
+  { src: "house-render.png", caption: "Illustrative house concept only" }
+];
+
+let lbIndex = -1;
+
+function renderGallery() {
+  const grid = document.getElementById("gallery-grid");
+  if (!grid) return;
+  grid.innerHTML = GALLERY_PHOTOS.map((p, i) =>
+    '<div class="gallery-card" onclick="openGalleryLightbox(' + i + ')">' +
+      '<img src="' + p.src + '" alt="' + p.caption.replace(/"/g, '&quot;') + '" loading="lazy">' +
+      '<p class="caption">' + p.caption + '</p>' +
+    '</div>'
+  ).join("");
+}
+
+function openGalleryLightbox(index) {
+  lbIndex = index;
+  const p = GALLERY_PHOTOS[index];
+  document.getElementById("lb-img").src = p.src;
+  document.getElementById("lb-img").alt = p.caption;
+  document.getElementById("lb-caption").textContent = p.caption;
+  document.getElementById("lb-prev").style.display = "flex";
+  document.getElementById("lb-next").style.display = "flex";
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function openSingleLightbox(src, caption) {
+  lbIndex = -1;
+  document.getElementById("lb-img").src = src;
+  document.getElementById("lb-img").alt = caption;
+  document.getElementById("lb-caption").textContent = caption;
+  document.getElementById("lb-prev").style.display = "none";
+  document.getElementById("lb-next").style.display = "none";
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function stepLightbox(delta) {
+  if (lbIndex < 0) return;
+  openGalleryLightbox((lbIndex + delta + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length);
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+document.addEventListener("keydown", e => {
+  if (!document.getElementById("lightbox").classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  else if (e.key === "ArrowLeft") stepLightbox(-1);
+  else if (e.key === "ArrowRight") stepLightbox(1);
+});
+
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active-nav'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active-nav');
   window.scrollTo(0,0);
 }
+
+renderGallery();
 </script>
 </body>
 </html>
